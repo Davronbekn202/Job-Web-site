@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Jobs</title>
+
+<style>
+body{
+    margin:0;
+    font-family: "Segoe UI", Arial, sans-serif;
+    background: linear-gradient(135deg,#667eea,#764ba2);
+    min-height:100vh;
+    padding:40px;
+}
+
+/* Title */
+.page-title{
+    text-align:center;
+    color:white;
+    margin-bottom:40px;
+    font-size:40px;
+    letter-spacing:1px;
+}
+
+/* Grid */
+.jobs{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
+    gap:30px;
+}
+
+/* Card */
+.job-card{
+    background:rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    border-radius:18px;
+    padding:25px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.2);
+    transition:0.35s;
+    position:relative;
+    overflow:hidden;
+}
+
+.job-card:hover{
+    transform:translateY(-10px) scale(1.02);
+    box-shadow:0 25px 45px rgba(0,0,0,0.3);
+}
+
+/* top gradient line */
+.job-card::before{
+    content:"";
+    position:absolute;
+    top:0;
+    left:0;
+    width:100%;
+    height:6px;
+    background:linear-gradient(90deg,#ff7eb3,#ff758c,#ffb199);
+}
+
+/* Title */
+.job-title{
+    margin:10px 0;
+    font-size:24px;
+    color:#333;
+}
+
+/* Info rows */
+.info{
+    margin:6px 0;
+    color:#555;
+    font-size:15px;
+}
+
+/* Badge */
+.badge{
+    display:inline-block;
+    padding:5px 12px;
+    border-radius:20px;
+    font-size:12px;
+    color:white;
+    font-weight:600;
+}
+
+.online{
+    background:#27ae60;
+}
+
+.offline{
+    background:#e74c3c;
+}
+
+/* Salary highlight */
+.salary{
+    font-size:22px;
+    font-weight:bold;
+    color:#2ecc71;
+    margin-top:10px;
+}
+
+/* Description */
+.desc{
+    margin-top:10px;
+    color:#444;
+    line-height:1.4;
+}
+
+/* Footer */
+.footer{
+    margin-top:15px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    font-size:13px;
+    color:#888;
+}
+
+/* Apply button */
+.btn{
+    padding:6px 14px;
+    border:none;
+    border-radius:20px;
+    background:linear-gradient(90deg,#667eea,#764ba2);
+    color:white;
+    cursor:pointer;
+    transition:0.2s;
+}
+
+.btn:hover{
+    transform:scale(1.05);
+}
+</style>
+</head>
+<body>
+
+<h1 class="page-title">🚀 Job Opportunities</h1>
+
+<div class="jobs">
+{% for job in jobs %}
+    <div class="job-card">
+
+        <h2 class="job-title">{{ job.title }}</h2>
+
+        <div class="info"><b>Skills:</b> {{ job.skills }}</div>
+        <div class="info"><b>Age:</b> {{ job.age }}</div>
+        <div class="info"><b>Work Time:</b> {{ job.work_time }}</div>
+
+        {% if job.offline_job %}
+            <span class="badge offline">Offline Job</span>
+        {% else %}
+            <span class="badge online">Online Job</span>
+        {% endif %}
+
+        <p class="desc">{{ job.description }}</p>
+
+        <div class="salary">💰 {{ job.salary }} som</div>
+
+        <div class="footer">
+            <span>{{ job.created_at }}</span>
+            <button class="btn">Apply</button>
+        </div>
+
+    </div>
+{% endfor %}
+</div>
+
+</body>
+</html>
